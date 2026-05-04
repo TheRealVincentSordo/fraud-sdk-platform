@@ -1,0 +1,24 @@
+.DS_Store
+
+# Python
+backend/.venv/
+backend/.pytest_cache/
+backend/**/__pycache__/
+backend/*.egg-info/
+backend/db.sqlite3
+sdks/python/.pytest_cache/
+sdks/python/**/__pycache__/
+
+# JavaScript
+node_modules/
+sdks/javascript/node_modules/
+
+# Java
+sdks/java/build/
+
+# Ruby
+sdks/ruby/.bundle/
+sdks/ruby/vendor/bundle/
+
+# PHP
+sdks/php/vendor/

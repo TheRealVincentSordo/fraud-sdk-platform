@@ -1,0 +1,1329 @@
+openapi: 3.0.3
+info:
+  description: Contract-first fraud detection API for generated SDK examples.
+  title: Fraud SDK Platform API
+  version: 1.0.0
+servers:
+- description: Local development
+  url: http://localhost:8000
+paths:
+  /api/v1/customer-users:
+    get:
+      operationId: v1_customer_users_list
+      parameters:
+      - description: A page number within the paginated result set.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedCustomerUserList"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customer-users
+      x-accepts:
+      - application/json
+    post:
+      operationId: v1_customer_users_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerUser"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/CustomerUser"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/CustomerUser"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerUser"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customer-users
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/customer-users/{id}:
+    get:
+      operationId: v1_customer_users_retrieve
+      parameters:
+      - description: A UUID string identifying this customer user.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerUser"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customer-users
+      x-accepts:
+      - application/json
+    patch:
+      operationId: v1_customer_users_partial_update
+      parameters:
+      - description: A UUID string identifying this customer user.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchedCustomerUser"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/PatchedCustomerUser"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PatchedCustomerUser"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerUser"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customer-users
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/customers:
+    get:
+      operationId: v1_customers_list
+      parameters:
+      - description: A page number within the paginated result set.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedCustomerList"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customers
+      x-accepts:
+      - application/json
+    post:
+      operationId: v1_customers_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Customer"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/Customer"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Customer"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customers
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/customers/{id}:
+    get:
+      operationId: v1_customers_retrieve
+      parameters:
+      - description: A UUID string identifying this customer.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customers
+      x-accepts:
+      - application/json
+    patch:
+      operationId: v1_customers_partial_update
+      parameters:
+      - description: A UUID string identifying this customer.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchedCustomer"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/PatchedCustomer"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PatchedCustomer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - customers
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/fraud-decisions:
+    get:
+      operationId: v1_fraud_decisions_list
+      parameters:
+      - description: A page number within the paginated result set.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedFraudDecisionList"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - fraud-decisions
+      x-accepts:
+      - application/json
+    post:
+      operationId: v1_fraud_decisions_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FraudDecision"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/FraudDecision"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/FraudDecision"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FraudDecision"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - v1
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/fraud-decisions/{id}:
+    get:
+      operationId: v1_fraud_decisions_retrieve
+      parameters:
+      - description: A UUID string identifying this fraud decision.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FraudDecision"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - fraud-decisions
+      x-accepts:
+      - application/json
+    patch:
+      operationId: v1_fraud_decisions_partial_update
+      parameters:
+      - description: A UUID string identifying this fraud decision.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchedFraudDecision"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/PatchedFraudDecision"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PatchedFraudDecision"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FraudDecision"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - v1
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/fraud-decisions/evaluate:
+    post:
+      operationId: v1_fraud_decisions_evaluate_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FraudEvaluation"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/FraudEvaluation"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/FraudEvaluation"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FraudDecision"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - fraud-decisions
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/risk-rules:
+    get:
+      operationId: v1_risk_rules_list
+      parameters:
+      - description: A page number within the paginated result set.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedRiskRuleList"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - risk-rules
+      x-accepts:
+      - application/json
+    post:
+      operationId: v1_risk_rules_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RiskRule"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/RiskRule"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/RiskRule"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskRule"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - risk-rules
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/risk-rules/{id}:
+    get:
+      operationId: v1_risk_rules_retrieve
+      parameters:
+      - description: A UUID string identifying this risk rule.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskRule"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - risk-rules
+      x-accepts:
+      - application/json
+    patch:
+      operationId: v1_risk_rules_partial_update
+      parameters:
+      - description: A UUID string identifying this risk rule.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchedRiskRule"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/PatchedRiskRule"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PatchedRiskRule"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskRule"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - risk-rules
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/transactions:
+    get:
+      operationId: v1_transactions_list
+      parameters:
+      - description: A page number within the paginated result set.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedTransactionList"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - transactions
+      x-accepts:
+      - application/json
+    post:
+      operationId: v1_transactions_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Transaction"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/Transaction"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Transaction"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - transactions
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/transactions/{id}:
+    get:
+      operationId: v1_transactions_retrieve
+      parameters:
+      - description: A UUID string identifying this transaction.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - transactions
+      x-accepts:
+      - application/json
+    patch:
+      operationId: v1_transactions_partial_update
+      parameters:
+      - description: A UUID string identifying this transaction.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchedTransaction"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/PatchedTransaction"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/PatchedTransaction"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+          description: ""
+      security:
+      - bearerAuth: []
+      tags:
+      - transactions
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    Customer:
+      example:
+        full_name: full_name
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        created_at: 2000-01-23T04:56:07.000+00:00
+        external_id: external_id
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        email: email
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        external_id:
+          maxLength: 120
+          type: string
+        email:
+          format: email
+          maxLength: 254
+          nullable: true
+          type: string
+        full_name:
+          maxLength: 200
+          nullable: true
+          type: string
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      required:
+      - created_at
+      - external_id
+      - id
+      - updated_at
+      type: object
+    CustomerUser:
+      example:
+        full_name: full_name
+        role: role
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        created_at: 2000-01-23T04:56:07.000+00:00
+        external_id: external_id
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        email: email
+        customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        customer:
+          format: uuid
+          type: string
+        external_id:
+          maxLength: 120
+          type: string
+        email:
+          format: email
+          maxLength: 254
+          type: string
+        full_name:
+          maxLength: 200
+          type: string
+        role:
+          maxLength: 120
+          type: string
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      required:
+      - created_at
+      - customer
+      - email
+      - external_id
+      - full_name
+      - id
+      - updated_at
+      type: object
+    DecisionEnum:
+      description: |-
+        * `approve` - Approve
+        * `decline` - Decline
+        * `review` - Review
+      enum:
+      - approve
+      - decline
+      - review
+      type: string
+    ErrorEnvelope:
+      properties:
+        error:
+          $ref: "#/components/schemas/ErrorEnvelope_error"
+        request_id:
+          nullable: true
+          type: string
+      required:
+      - error
+      - request_id
+      type: object
+    FraudDecision:
+      example:
+        score: 0
+        reasons: ""
+        decision: ""
+        created_at: 2000-01-23T04:56:07.000+00:00
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        transaction: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        transaction:
+          format: uuid
+          type: string
+        score:
+          readOnly: true
+          type: integer
+        decision:
+          allOf:
+          - $ref: "#/components/schemas/DecisionEnum"
+          readOnly: true
+        reasons:
+          readOnly: true
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+      required:
+      - created_at
+      - decision
+      - id
+      - reasons
+      - score
+      - transaction
+      type: object
+    FraudEvaluation:
+      example:
+        transaction_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        transaction_id:
+          format: uuid
+          type: string
+      required:
+      - transaction_id
+      type: object
+    PaginatedCustomerList:
+      example:
+        next: http://api.example.org/accounts/?page=4
+        previous: http://api.example.org/accounts/?page=2
+        count: 123
+        results:
+        - full_name: full_name
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          created_at: 2000-01-23T04:56:07.000+00:00
+          external_id: external_id
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          email: email
+        - full_name: full_name
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          created_at: 2000-01-23T04:56:07.000+00:00
+          external_id: external_id
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          email: email
+      properties:
+        count:
+          example: 123
+          type: integer
+        next:
+          example: http://api.example.org/accounts/?page=4
+          format: uri
+          nullable: true
+          type: string
+        previous:
+          example: http://api.example.org/accounts/?page=2
+          format: uri
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/Customer"
+          type: array
+      required:
+      - count
+      - results
+      type: object
+    PaginatedCustomerUserList:
+      example:
+        next: http://api.example.org/accounts/?page=4
+        previous: http://api.example.org/accounts/?page=2
+        count: 123
+        results:
+        - full_name: full_name
+          role: role
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          created_at: 2000-01-23T04:56:07.000+00:00
+          external_id: external_id
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          email: email
+          customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - full_name: full_name
+          role: role
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          created_at: 2000-01-23T04:56:07.000+00:00
+          external_id: external_id
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          email: email
+          customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        count:
+          example: 123
+          type: integer
+        next:
+          example: http://api.example.org/accounts/?page=4
+          format: uri
+          nullable: true
+          type: string
+        previous:
+          example: http://api.example.org/accounts/?page=2
+          format: uri
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/CustomerUser"
+          type: array
+      required:
+      - count
+      - results
+      type: object
+    PaginatedFraudDecisionList:
+      example:
+        next: http://api.example.org/accounts/?page=4
+        previous: http://api.example.org/accounts/?page=2
+        count: 123
+        results:
+        - score: 0
+          reasons: ""
+          decision: ""
+          created_at: 2000-01-23T04:56:07.000+00:00
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          transaction: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - score: 0
+          reasons: ""
+          decision: ""
+          created_at: 2000-01-23T04:56:07.000+00:00
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          transaction: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        count:
+          example: 123
+          type: integer
+        next:
+          example: http://api.example.org/accounts/?page=4
+          format: uri
+          nullable: true
+          type: string
+        previous:
+          example: http://api.example.org/accounts/?page=2
+          format: uri
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/FraudDecision"
+          type: array
+      required:
+      - count
+      - results
+      type: object
+    PaginatedRiskRuleList:
+      example:
+        next: http://api.example.org/accounts/?page=4
+        previous: http://api.example.org/accounts/?page=2
+        count: 123
+        results:
+        - is_active: true
+          rule_type: amount_threshold
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          description: description
+          created_at: 2000-01-23T04:56:07.000+00:00
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          config: ""
+        - is_active: true
+          rule_type: amount_threshold
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          description: description
+          created_at: 2000-01-23T04:56:07.000+00:00
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          config: ""
+      properties:
+        count:
+          example: 123
+          type: integer
+        next:
+          example: http://api.example.org/accounts/?page=4
+          format: uri
+          nullable: true
+          type: string
+        previous:
+          example: http://api.example.org/accounts/?page=2
+          format: uri
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/RiskRule"
+          type: array
+      required:
+      - count
+      - results
+      type: object
+    PaginatedTransactionList:
+      example:
+        next: http://api.example.org/accounts/?page=4
+        previous: http://api.example.org/accounts/?page=2
+        count: 123
+        results:
+        - updated_at: 2000-01-23T04:56:07.000+00:00
+          amount_cents: 738633633822310400
+          merchant: merchant
+          created_at: 2000-01-23T04:56:07.000+00:00
+          external_id: external_id
+          currency: currency
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          ip_address: ip_address
+          user: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          status: pending
+        - updated_at: 2000-01-23T04:56:07.000+00:00
+          amount_cents: 738633633822310400
+          merchant: merchant
+          created_at: 2000-01-23T04:56:07.000+00:00
+          external_id: external_id
+          currency: currency
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          ip_address: ip_address
+          user: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          status: pending
+      properties:
+        count:
+          example: 123
+          type: integer
+        next:
+          example: http://api.example.org/accounts/?page=4
+          format: uri
+          nullable: true
+          type: string
+        previous:
+          example: http://api.example.org/accounts/?page=2
+          format: uri
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/Transaction"
+          type: array
+      required:
+      - count
+      - results
+      type: object
+    PatchedCustomer:
+      example:
+        full_name: full_name
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        created_at: 2000-01-23T04:56:07.000+00:00
+        external_id: external_id
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        email: email
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        external_id:
+          maxLength: 120
+          type: string
+        email:
+          format: email
+          maxLength: 254
+          nullable: true
+          type: string
+        full_name:
+          maxLength: 200
+          nullable: true
+          type: string
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      type: object
+    PatchedCustomerUser:
+      example:
+        full_name: full_name
+        role: role
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        created_at: 2000-01-23T04:56:07.000+00:00
+        external_id: external_id
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        email: email
+        customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        customer:
+          format: uuid
+          type: string
+        external_id:
+          maxLength: 120
+          type: string
+        email:
+          format: email
+          maxLength: 254
+          type: string
+        full_name:
+          maxLength: 200
+          type: string
+        role:
+          maxLength: 120
+          type: string
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      type: object
+    PatchedFraudDecision:
+      example:
+        score: 0
+        reasons: ""
+        decision: ""
+        created_at: 2000-01-23T04:56:07.000+00:00
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        transaction: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        transaction:
+          format: uuid
+          type: string
+        score:
+          readOnly: true
+          type: integer
+        decision:
+          allOf:
+          - $ref: "#/components/schemas/DecisionEnum"
+          readOnly: true
+        reasons:
+          readOnly: true
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+      type: object
+    PatchedRiskRule:
+      example:
+        is_active: true
+        rule_type: amount_threshold
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        name: name
+        description: description
+        created_at: 2000-01-23T04:56:07.000+00:00
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        config: ""
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          maxLength: 120
+          type: string
+        description:
+          type: string
+        is_active:
+          type: boolean
+        rule_type:
+          $ref: "#/components/schemas/RuleTypeEnum"
+        config: {}
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      type: object
+    PatchedTransaction:
+      example:
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        amount_cents: 738633633822310400
+        merchant: merchant
+        created_at: 2000-01-23T04:56:07.000+00:00
+        external_id: external_id
+        currency: currency
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        ip_address: ip_address
+        user: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        status: pending
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        external_id:
+          maxLength: 120
+          type: string
+        customer:
+          format: uuid
+          type: string
+        user:
+          format: uuid
+          nullable: true
+          type: string
+        amount_cents:
+          format: int64
+          maximum: 9223372036854775807
+          minimum: 0
+          type: integer
+        currency:
+          maxLength: 3
+          type: string
+        merchant:
+          maxLength: 200
+          type: string
+        ip_address:
+          nullable: true
+          type: string
+        status:
+          $ref: "#/components/schemas/StatusEnum"
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      type: object
+    RiskRule:
+      example:
+        is_active: true
+        rule_type: amount_threshold
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        name: name
+        description: description
+        created_at: 2000-01-23T04:56:07.000+00:00
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        config: ""
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          maxLength: 120
+          type: string
+        description:
+          type: string
+        is_active:
+          type: boolean
+        rule_type:
+          $ref: "#/components/schemas/RuleTypeEnum"
+        config: {}
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      required:
+      - created_at
+      - id
+      - name
+      - rule_type
+      - updated_at
+      type: object
+    RuleTypeEnum:
+      description: |-
+        * `amount_threshold` - Amount threshold
+        * `ip_blocklist` - IP blocklist
+        * `velocity` - Velocity
+      enum:
+      - amount_threshold
+      - ip_blocklist
+      - velocity
+      type: string
+    StatusEnum:
+      description: |-
+        * `pending` - Pending
+        * `approved` - Approved
+        * `declined` - Declined
+        * `review` - Review
+      enum:
+      - pending
+      - approved
+      - declined
+      - review
+      type: string
+    Transaction:
+      example:
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        amount_cents: 738633633822310400
+        merchant: merchant
+        created_at: 2000-01-23T04:56:07.000+00:00
+        external_id: external_id
+        currency: currency
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        ip_address: ip_address
+        user: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        customer: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        status: pending
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        external_id:
+          maxLength: 120
+          type: string
+        customer:
+          format: uuid
+          type: string
+        user:
+          format: uuid
+          nullable: true
+          type: string
+        amount_cents:
+          format: int64
+          maximum: 9223372036854775807
+          minimum: 0
+          type: integer
+        currency:
+          maxLength: 3
+          type: string
+        merchant:
+          maxLength: 200
+          type: string
+        ip_address:
+          nullable: true
+          type: string
+        status:
+          $ref: "#/components/schemas/StatusEnum"
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+      required:
+      - amount_cents
+      - created_at
+      - customer
+      - external_id
+      - id
+      - merchant
+      - updated_at
+      type: object
+    ErrorEnvelope_error:
+      properties:
+        code:
+          example: validation_error
+          type: string
+        message:
+          example: Request validation failed
+          type: string
+        details:
+          additionalProperties: true
+          type: object
+      required:
+      - code
+      - details
+      - message
+      type: object
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: API key
+      scheme: bearer
+      type: http
+

@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd backend
-python manage.py spectacular --file ../openapi/openapi.yaml
+PYTHON="${PYTHON:-python}"
+if [ -x ".venv/bin/python" ]; then
+  PYTHON=".venv/bin/python"
+fi
+"$PYTHON" manage.py spectacular --file ../openapi/openapi.yaml

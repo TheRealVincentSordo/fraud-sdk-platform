@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | Fraud SDK Platform</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #637083;
+      --line: #dce3ee;
+      --blue: #2563eb;
+      --green: #0f8b6f;
+      --red: #c2414b;
+      --amber: #b76e00;
+      --violet: #6d5bd0;
+      --shadow: 0 14px 34px rgba(23, 32, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { min-height: 100vh; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px clamp(16px, 4vw, 40px);
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #172033;
+      color: #fff;
+      font-weight: 800;
+    }
+    .brand h1 { margin: 0; font-size: 16px; line-height: 1.2; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav a, .select-wrap {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .select-wrap select {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      max-width: 260px;
+      outline: 0;
+    }
+    main { padding: 28px clamp(16px, 4vw, 40px) 42px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .hero-copy, .impact-panel, .panel, .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .hero-copy { padding: 24px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      margin: 0 0 8px;
+    }
+    h2 { font-size: clamp(26px, 5vw, 42px); line-height: 1.02; margin: 0 0 10px; }
+    .hero-copy p { color: var(--muted); margin: 0; max-width: 760px; line-height: 1.55; }
+    .impact-panel { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .impact-panel h3, .panel h3 { margin: 0; font-size: 15px; }
+    .impact-value { font-size: clamp(34px, 7vw, 54px); font-weight: 800; line-height: 1; color: var(--green); }
+    .impact-panel p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .metric { padding: 16px; min-height: 120px; }
+    .metric span { color: var(--muted); font-size: 13px; }
+    .metric strong { display: block; margin: 10px 0 6px; font-size: 26px; line-height: 1; }
+    .metric small { color: var(--muted); line-height: 1.35; display: block; }
+    .metric.blue strong { color: var(--blue); }
+    .metric.green strong { color: var(--green); }
+    .metric.red strong { color: var(--red); }
+    .metric.amber strong { color: var(--amber); }
+    .metric.violet strong { color: var(--violet); }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .panel { padding: 18px; min-width: 0; }
+    .panel-head { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 16px; }
+    .panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .chart { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; min-height: 230px; }
+    .bar-wrap { display: flex; flex-direction: column; justify-content: end; min-width: 0; height: 230px; }
+    .bar {
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      gap: 2px;
+      min-height: 18px;
+      border-radius: 8px 8px 4px 4px;
+      overflow: hidden;
+      background: #e8edf5;
+      border: 1px solid #dde5f0;
+    }
+    .bar-segment { min-height: 4px; }
+    .bar-segment.approved { background: var(--green); }
+    .bar-segment.review { background: var(--amber); }
+    .bar-segment.declined { background: var(--red); }
+    .bar-label { margin-top: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .mix-list { display: grid; gap: 12px; }
+    .mix-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) 48px; align-items: center; gap: 10px; font-size: 13px; }
+    .track { height: 10px; border-radius: 999px; background: #e8edf5; overflow: hidden; }
+    .fill { height: 100%; border-radius: inherit; background: var(--blue); }
+    .fill.approved { background: var(--green); }
+    .fill.review { background: var(--amber); }
+    .fill.declined { background: var(--red); }
+    .tables {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    td { color: var(--ink); }
+    .status, .decision {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #eef2f8;
+      color: var(--ink);
+    }
+    .status.approved, .decision.approve { background: #e4f6ef; color: var(--green); }
+    .status.review, .decision.review { background: #fff3dc; color: var(--amber); }
+    .status.declined, .decision.decline { background: #fde8ea; color: var(--red); }
+    .compact-list { display: grid; gap: 10px; }
+    .rule, .user-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcff;
+    }
+    .rule strong, .user-row strong { display: block; font-size: 13px; }
+    .rule span, .user-row span { color: var(--muted); font-size: 12px; display: block; margin-top: 4px; line-height: 1.4; }
+
+    @media (max-width: 1180px) {
+      .metrics { grid-template-columns: repeat(3, minmax(160px, 1fr)); }
+      .hero, .grid, .tables { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { align-items: stretch; flex-direction: column; position: static; }
+      .nav { justify-content: stretch; }
+      .nav a, .select-wrap { width: 100%; justify-content: center; }
+      .select-wrap select { width: 100%; max-width: none; }
+      main { padding-top: 18px; }
+      .hero-copy { padding: 18px; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric { min-height: 96px; }
+      .chart { overflow-x: auto; grid-template-columns: repeat(6, minmax(76px, 1fr)); padding-bottom: 4px; }
+      table { min-width: 540px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="{% url 'global-dashboard' %}" aria-label="Global dashboard">
+        <span class="mark">F</span>
+        <span>
+          <h1>Fraud SDK Platform</h1>
+          <p>Risk operations dashboard</p>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Dashboard navigation">
+        <a href="{% url 'global-dashboard' %}">Global view</a>
+        <span class="select-wrap">
+          <select aria-label="Open customer dashboard" onchange="if (this.value) window.location.href=this.value">
+            <option value="">Customer dashboard</option>
+            {% for option in customer_options %}
+              <option value="{% url 'customer-dashboard' option.id %}" {% if selected_customer and selected_customer.id == option.id %}selected{% endif %}>
+                {{ option.full_name|default:option.external_id }}
+              </option>
+            {% endfor %}
+          </select>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">{% if scope == "global" %}Global view{% else %}Customer view{% endif %}</p>
+          <h2>{{ title }}</h2>
+          <p>{{ subtitle }} The seeded data spans recent months and shows the fraud rate moving down as high-risk traffic is blocked, reviewed, and cleaned up.</p>
+        </div>
+        <aside class="impact-panel">
+          <div>
+            <h3>Fraud reduction</h3>
+            <div class="impact-value">{{ metrics.5.value }}</div>
+          </div>
+          <p>{{ metrics.5.note }}. Declines are treated as blocked fraud value for this demo dashboard.</p>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Summary metrics">
+        {% for metric in metrics %}
+          <article class="metric {{ metric.tone }}">
+            <span>{{ metric.label }}</span>
+            <strong>{{ metric.value }}</strong>
+            <small>{{ metric.note }}</small>
+          </article>
+        {% endfor %}
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Monthly fraud trend</h3>
+              <p>Approved, review, and declined transaction mix by month.</p>
+            </div>
+          </div>
+          <div class="chart" role="img" aria-label="Monthly transaction and fraud trend">
+            {% for row in monthly %}
+              <div class="bar-wrap">
+                <div class="bar" style="height: {% widthratio row.total 24 210 %}px">
+                  <span class="bar-segment approved" style="height: {% widthratio row.approved row.total 100 %}%"></span>
+                  <span class="bar-segment review" style="height: {% widthratio row.review row.total 100 %}%"></span>
+                  <span class="bar-segment declined" style="height: {% widthratio row.declined row.total 100 %}%"></span>
+                </div>
+                <div class="bar-label">{{ row.label }}<br>{{ row.fraud_rate }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Decision mix</h3>
+              <p>Current transaction outcomes in this view.</p>
+            </div>
+          </div>
+          <div class="mix-list">
+            {% for item in decision_mix %}
+              <div class="mix-row">
+                <span>{{ item.label }}</span>
+                <span class="track"><span class="fill {{ item.class }}" style="width: {{ item.share_value }}%"></span></span>
+                <strong>{{ item.share }}</strong>
+              </div>
+            {% endfor %}
+          </div>
+        </article>
+      </section>
+
+      <section class="tables">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Business customers</h3>
+              <p>Banks and payment platforms using the fraud API.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>External ID</th>
+                  <th>Users</th>
+                  <th>Transactions</th>
+                  <th>Fraud rate</th>
+                  <th>Volume</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in customers %}
+                  <tr>
+                    <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                    <td>{{ row.external_id }}</td>
+                    <td>{{ row.users }}</td>
+                    <td>{{ row.transactions }}</td>
+                    <td>{{ row.fraud_rate }}</td>
+                    <td>{{ row.volume }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Recent transactions</h3>
+              <p>Latest activity in the selected scope.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Customer</th>
+                  <th>User</th>
+                  <th>Merchant</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for txn in recent_transactions %}
+                  <tr>
+                    <td>{{ txn.external_id }}</td>
+                    <td>{{ txn.customer }}</td>
+                    <td>{{ txn.user }}</td>
+                    <td>{{ txn.merchant }}</td>
+                    <td>{{ txn.amount }}</td>
+                    <td><span class="status {{ txn.status }}">{{ txn.status }}</span></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Fraud decisions</h3>
+              <p>Recent scoring outcomes and reasons.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Customer</th>
+                  <th>User</th>
+                  <th>Score</th>
+                  <th>Decision</th>
+                  <th>Reasons</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for decision in recent_decisions %}
+                  <tr>
+                    <td>{{ decision.transaction }}</td>
+                    <td>{{ decision.customer }}</td>
+                    <td>{{ decision.user }}</td>
+                    <td>{{ decision.score }}</td>
+                    <td><span class="decision {{ decision.decision }}">{{ decision.decision }}</span></td>
+                    <td>{{ decision.reasons }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Users and rules</h3>
+              <p>Business users, API keys, and active fraud controls.</p>
+            </div>
+          </div>
+          <div class="compact-list">
+            {% for user in customer_users %}
+              <div class="user-row">
+                <strong>{{ user.name }}</strong>
+                <span>{{ user.customer }} · {{ user.role }} · {{ user.transactions }} transactions · {{ user.fraud_rate }} fraud rate</span>
+              </div>
+            {% endfor %}
+            {% for user in api_users %}
+              <div class="user-row">
+                <strong>API key: {{ user.name }}</strong>
+                <span>Key prefix {{ user.prefix }} · {% if user.active %}active{% else %}inactive{% endif %}</span>
+              </div>
+            {% endfor %}
+            {% for rule in risk_rules %}
+              <div class="rule">
+                <strong>{{ rule.name }}</strong>
+                <span>{{ rule.rule_type }} · {{ rule.description }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

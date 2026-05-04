@@ -1,0 +1,24 @@
+{
+  "name": "fraud/sdk-wrapper",
+  "description": "Handwritten wrapper for the generated Fraud SDK.",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "Fraud\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Fraud\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0"
+  },
+  "scripts": {
+    "test": "phpunit tests"
+  }
+}

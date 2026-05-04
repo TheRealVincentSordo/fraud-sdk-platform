@@ -1,0 +1,10 @@
+[project]
+name = "fraud-sdk-wrapper"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Handwritten Python wrapper for the generated Fraud SDK."
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

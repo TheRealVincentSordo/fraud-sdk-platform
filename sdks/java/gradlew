@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${1:-}" != "test" ]; then
+  echo "usage: ./gradlew test" >&2
+  exit 2
+fi
+
+rm -rf build/classes
+mkdir -p build/classes
+javac -d build/classes $(find src/main/java src/test/java -name '*.java')
+java -cp build/classes com.example.fraud.FraudClientTest
